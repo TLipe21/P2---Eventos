@@ -6,7 +6,9 @@
 
 using namespace std;
 
-int contador_de_eventos;
+vector <Evento> eventos;
+const string ARQUIVO_EVENTOS = "eventos.txt"; // função de arquivo
+int proximoID = 1;
 
 struct Horario
 {
@@ -24,49 +26,176 @@ struct Data
 struct Evento
 {
     int id;
+    char nome[200];
     Horario horario;
     Data data;
-    string local;
-    string professorResponsavel;
+    char local[200];
+    char professorResponsavel[200];
     int vagasDisponiveis;
-    string descricao;
+    char descricao[500];
+    bool finalizado;
 };
 
-const string ARQUIVO_EVENTOS = "eventos.txt"; // função de arquivo
-
-bool SalvarEventosNoArquivo(const vector<Evento>& eventos, int proximoId, const string& nomeArquivo) {
-    ofstream arquivo(nomeArquivo);
+bool SalvarEventosNoArquivo(const vector<Evento>& eventos) {
+    ofstream arquivo(ARQUIVO_EVENTOS);
 
     if (!arquivo.is_open()) {
-        cout << "Erro ao abrir arquivo." << endl;
+        cout << "Erro ao abrir arquivo.\n";
         return false;
     }
 
-    arquivo << proximoId << endl; // Salvar o próximo ID disponível
-
-
     for (const Evento& e : eventos) {
-        arquivo << e.id << endl;
-        arquivo << e.horario.hora << " " << e.horario.minuto << endl;
-        arquivo << e.data.dia << " " << e.data.mes << " " << e.data.ano << endl;
-        arquivo << e.local << endl;
-        arquivo << e.professorResponsavel << endl;
-        arquivo << e.vagasDisponiveis << endl;
-        arquivo << e.descricao << endl;
-        arquivo << "---FIM_EVENTO---" << endl; // Salvar cada evento
+        arquivo << e.nome << ";"
+                << e.horario.hora << ":" << e.horario.minuto << ";"
+                << e.data.dia << "/" << e.data.mes << "/" << e.data.ano << ";"
+                << e.local << ";"
+                << e.professorResponsavel << ";"
+                << e.vagasDisponiveis << ";"
+                << e.descricao << ";"
+                << e.finalizado << endl;
     }
+    arquivo << proximodID;
 
     arquivo.close();
     return true;
 }
 
 
+void adicionar_evento() {
+    Evento e;
 
+    e.id = proximoID;
+    proximoID++;
+    e.finalizado = false;
+
+    cout << "Nome do evento: ";
+    cin.getline(e.nome, 200);
+
+    cout << "Local: ";
+    cin.getline(e.local, 200);
+
+    cout << "Hora: ";
+    cin >> e.horario.hora;
+    cout << "Minuto: ";
+    cin >> e.horario.minuto;
+    cin.ignore();
+
+    cout << "Vagas: ";
+    cin >> e.vagasDisponiveis;
+    cin.ignore();
+
+    cout << "Professor: ";
+    cin.getline(e.professorResponsavel, 200);
+
+    cout << "Dia: ";
+    cin >> e.data.dia;
+    cout << "Mes: ";
+    cin >> e.data.mes;
+    cout << "Ano: ";
+    cin >> e.data.ano;
+    cin.ignore();
+
+    cout << "Descricao: ";
+    cin.getline(e.descricao, 500);
+
+    eventos.push_back(e);
+
+    if (SalvarEventosNoArquivo(eventos))
+        cout << "Evento cadastrado com sucesso!\n";
+    else
+        cout << "Erro ao salvar evento.\n";
+}
+
+void CarregarEventos() {
+    ifstream arquivo(ARQUIVO_EVENTOS);
+    if (!arquivo.is_open())
+        return;
+
+    if (arquivo.tellg() == 0) {
+        proximoID = 1;
+        return;
+    }
+
+    arquivo.ignore();
+
+    Evento e;
+
+    while (arquivo >> e.id) {
+        arquivo.ignore();
+
+        arquivo.getline(e.nome, 200, ';');
+
+        arquivo >> e.horario.hora >> ":" >> e.horario.minuto;
+        arquivo.ignore();
+
+        arquivo >> e.data.dia >> "/" >> e.data.mes >> "/" >> e.data.ano;
+        arquivo.ignore();
+
+        arquivo.getline(e.local, 200, ';');
+        arquivo.getline(e.professorResponsavel, 200, ';');
+
+        arquivo >> e.vagasDisponiveis;
+        arquivo.ignore();
+
+        arquivo.getline(e.descricao, 500, ';');
+
+        arquivo >> e.finalizado;
+        arquivo.ignore();
+
+        eventos.push_back(e);
+    }
+
+
+    arquivo.close();
+}
 
 
 
 int main()
 {
+
+    ifstream arquivo(ARQUIVO_EVENTOS);
+    if (!arquivo.is_open())
+        cout << "Ocorrreu um erro no programa!";
+        exit(1);
+
+    if (arquivo.tellg() == 0) {
+        proximoID = 1;
+    }
+    else
+    }
+        arquivo.ignore();
+
+        Evento e;
+
+        while (arquivo >> e.id)
+        {
+            arquivo.ignore();
+
+            arquivo.getline(e.nome, 200, ';');
+
+            arquivo >> e.horario.hora >> ":" >> e.horario.minuto;
+            arquivo.ignore();
+
+            arquivo >> e.data.dia >> "/" >> e.data.mes >> "/" >> e.data.ano;
+            arquivo.ignore();
+
+            arquivo.getline(e.local, 200, ';');
+            arquivo.getline(e.professorResponsavel, 200, ';');
+
+            arquivo >> e.vagasDisponiveis;
+            arquivo.ignore();
+
+            arquivo.getline(e.descricao, 500, ';');
+
+            arquivo >> e.finalizado;
+            arquivo.ignore();
+
+            eventos.push_back(e);
+        }
+    arquivo.close();
+
+
     //Verificar se o usuario que entrou e um professor ou aluno
     if ( )
     {
@@ -95,7 +224,7 @@ int main()
                 case 5:
 
                 default:
-                    cout << "Op??o inv?lida. Tente novamente.\n";
+                    cout << "Opcao invalida. Tente novamente.\n";
     }
     else
     {
@@ -112,6 +241,9 @@ int main()
                 case 1
 
                 case 2
+
+                default:
+                    cout << "Opcao invalida. Tente novamente.\n";
             }
 
 
