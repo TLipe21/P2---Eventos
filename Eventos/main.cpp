@@ -3,11 +3,11 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <cstdio>
 
 using namespace std;
 
-vector <Evento> eventos;
-const string ARQUIVO_EVENTOS = "eventos.txt"; // função de arquivo
+const string ARQUIVO_EVENTOS = "eventos.txt"; // funÃ§Ã£o de arquivo
 int proximoID = 1;
 
 struct Horario
@@ -36,6 +36,8 @@ struct Evento
     bool finalizado;
 };
 
+vector <Evento> eventos;
+
 bool SalvarEventosNoArquivo(const vector<Evento>& eventos) {
     ofstream arquivo(ARQUIVO_EVENTOS);
 
@@ -45,7 +47,8 @@ bool SalvarEventosNoArquivo(const vector<Evento>& eventos) {
     }
 
     for (const Evento& e : eventos) {
-        arquivo << e.nome << ";"
+        arquivo << e.id << ";"
+                << e.nome << ";"
                 << e.horario.hora << ":" << e.horario.minuto << ";"
                 << e.data.dia << "/" << e.data.mes << "/" << e.data.ano << ";"
                 << e.local << ";"
@@ -54,7 +57,7 @@ bool SalvarEventosNoArquivo(const vector<Evento>& eventos) {
                 << e.descricao << ";"
                 << e.finalizado << endl;
     }
-    arquivo << proximodID;
+    arquivo << proximoID;
 
     arquivo.close();
     return true;
@@ -243,11 +246,56 @@ void editar_evento (const vector<Evento>& eventos)
     }
 }
 
+void excluir_evento(int id_excluir)
+{
+    ifstream arq("eventos.txt");
+    ofstream temp("temp.txt");
 
+    if(!arq.is_open())
+    {
+        cout << "Erro ao abrir o arquivo de eventos. " << endl;
+        return;
+    }
+
+    string linha;
+    string cont;
+    bool achou = false;
+
+    while(getline(arq,linha))
+        {
+            
+        size_t pos = linha.find(';');
+        if (pos == string::npos)
+        {
+            cont = linha;
+            continue;
+        }
+
+        int idArq = stoi(linha.substr(0,pos));
+        if (idArq!=id_excluir)
+            temp << linha << endl; 
+        else
+            achou = true;
+        }
+        temp << cont << endl;
+
+    arq.close();
+    temp.close();
+
+    remove("eventos.txt");
+    rename("temp.txt", "eventos.txt"); 
+
+    if (achou)
+    {
+    cout << "Evento cancelado com sucesso!\n";
+    }
+    else
+    cout << "Evento nao encontrado!\n";
+}
 
 int main()
 {
-    setlocale(LC_ALL, "portuguese")
+    setlocale(LC_ALL, "portuguese");
     CarregarEventos()0
 
 
@@ -269,15 +317,20 @@ int main()
 
             switch (escolha) {
                 case 1:
-
+                    break;
                 case 2:
-
+                    break;
                 case 3:
-
+                    break;
                 case 4:
-
-                case 5:
-
+                    break;
+                case 5: {
+                    int idExc;
+                    cout << "Digite o id do evento que vocÃª quer excluir: \n";
+                    cin >> idExc;
+                    excluir_evento(idExc);
+                    break;
+                }
                 default:
                     cout << "Opcao invalida. Tente novamente.\n";
     }
@@ -293,10 +346,12 @@ int main()
             cin.ignore
 
             switch(escolha2) {
-                case 1
-
-                case 2
-
+                case 1:
+                    
+                    break;
+                case 2:
+                    
+                    break;
                 default:
                     cout << "Opcao invalida. Tente novamente.\n";
             }
