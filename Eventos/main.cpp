@@ -1,5 +1,5 @@
 #include <iostream>
-#include <locale.h>
+#include <locale>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -98,6 +98,8 @@ void adicionar_evento() {
     cout << "Descricao: ";
     cin.getline(e.descricao, 500);
 
+    cout << "O ID do seu evento e: " << e.id;
+
     eventos.push_back(e);
 
     if (SalvarEventosNoArquivo(eventos))
@@ -106,7 +108,8 @@ void adicionar_evento() {
         cout << "Erro ao salvar evento.\n";
 }
 
-void CarregarEventos() {
+void CarregarEventos()
+{
     ifstream arquivo(ARQUIVO_EVENTOS);
     if (!arquivo.is_open())
         return;
@@ -149,51 +152,103 @@ void CarregarEventos() {
     arquivo.close();
 }
 
+void editar_evento (const vector<Evento>& eventos)
+{
+    cout << "\nDigite o valor de ID do seu evento: ";
+    int *p;
+    *p = new int;
+    cin << *p;
+
+    for (int i = 0; i > eventos.size; i++)
+    {
+        if (e[i].id == *p)
+         Evento *e = evento[i];
+         break;
+    }
+
+    int *n = new int;
+    while (*n != 0)
+    {
+        cout << "\nEscolha qual campo voce deseja alterar: " << endl;
+        cout << "(1)Nome" << endl;
+        cout << "(2)Local" << endl;
+        cout << "(3)Professor Ministrante" << endl;
+        cout << "(4)Data" << endl;
+        cout << "(5)Horario" << endl;
+        cout << "(6)Numero de Vagas" << endl;
+        cout << "(7)Descricao" << endl;
+        cout << "(0)Para sair";
+        cin >> *n;
+        cin.ignore();
+
+        switch (*n) {
+        case 1:
+
+            cout << "\nDigite o novo nome do seu evento: ";
+            *e.nome = "\0";
+            getline(cin, *e.nome);
+
+        case 2:
+
+            cout << "\nDigite o novo local do seu evento: ";
+            *e.local = "\0";
+            getline(cin, *e.local);
+
+        case 3:
+
+            cout << "\nDigite o novo professor responsavel pelo seu evento: ";
+            *e.professorReponsavel = "\0";
+            getline(cin, *e.professorReponsavel);
+
+        case 4:
+
+            cout << "\nQual sera a novo data do seu evento: ";
+
+            cout << "\nDia: "
+            cin >> e.data.dia;
+
+            cout << "\Mes: "
+            cin >> e.data.mes;
+
+            cout << "\Ano: "
+            cin >> e.data.ano;
+            cin.ignore;
+
+        case 5:
+
+            cout << "\nQual sera o novo horario do seu evento: ";
+
+            cout << "\nHoras: ";
+            cin >> e.horario.hora;
+
+            cout << "\nMinutos: ";
+            cin >> e.horario.minuto;
+            cin.ignore
+
+        case 6:
+
+            cout << "\nQuantas vagas deseja que hajam agora em seu evento: ";
+            cin >> e.vagasDisponiveis;
+
+
+        case 7:
+
+            cout << "\nEscreva aqui a sua nova descricao: ";
+            *e.descricao = "\0";
+            getline(cin, *e.descricao);
+
+
+        }
+
+    }
+}
+
 
 
 int main()
 {
-
-    ifstream arquivo(ARQUIVO_EVENTOS);
-    if (!arquivo.is_open())
-        cout << "Ocorrreu um erro no programa!";
-        exit(1);
-
-    if (arquivo.tellg() == 0) {
-        proximoID = 1;
-    }
-    else
-    }
-        arquivo.ignore();
-
-        Evento e;
-
-        while (arquivo >> e.id)
-        {
-            arquivo.ignore();
-
-            arquivo.getline(e.nome, 200, ';');
-
-            arquivo >> e.horario.hora >> ":" >> e.horario.minuto;
-            arquivo.ignore();
-
-            arquivo >> e.data.dia >> "/" >> e.data.mes >> "/" >> e.data.ano;
-            arquivo.ignore();
-
-            arquivo.getline(e.local, 200, ';');
-            arquivo.getline(e.professorResponsavel, 200, ';');
-
-            arquivo >> e.vagasDisponiveis;
-            arquivo.ignore();
-
-            arquivo.getline(e.descricao, 500, ';');
-
-            arquivo >> e.finalizado;
-            arquivo.ignore();
-
-            eventos.push_back(e);
-        }
-    arquivo.close();
+    setlocale(LC_ALL, "portuguese")
+    CarregarEventos()0
 
 
     //Verificar se o usuario que entrou e um professor ou aluno
