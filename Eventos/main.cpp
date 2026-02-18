@@ -69,11 +69,13 @@ void adicionar_evento() {
     proximoID++;
     e.finalizado = false;
 
+    cout << "\n\n============================================================" << endl;
+
     cout << "Nome do evento: ";
-    cin.getline(e.nome, 200);
+    cin.getline(e.nome, 100);
 
     cout << "Local: ";
-    cin.getline(e.local, 200);
+    cin.getline(e.local, 100);
 
     cout << "Hora: ";
     cin >> e.horario.hora;
@@ -86,7 +88,7 @@ void adicionar_evento() {
     cin.ignore();
 
     cout << "Professor: ";
-    cin.getline(e.professorResponsavel, 200);
+    cin.getline(e.professorResponsavel, 100);
 
     cout << "Dia: ";
     cin >> e.data.dia;
@@ -97,7 +99,7 @@ void adicionar_evento() {
     cin.ignore();
 
     cout << "Descricao: ";
-    cin.getline(e.descricao, 500);
+    cin.getline(e.descricao, 200);
 
     cout << "O ID do seu evento e: " << e.id;
 
@@ -127,7 +129,7 @@ void CarregarEventos()
     while (arquivo >> e.id) {
         arquivo.ignore();
 
-        arquivo.getline(e.nome, 200, ';');
+        arquivo.getline(e.nome, 100, ';');
 
         arquivo >> e.horario.hora >> e.horario.minuto;
         arquivo.ignore();
@@ -135,13 +137,13 @@ void CarregarEventos()
         arquivo >> e.data.dia >> e.data.mes >> e.data.ano;
         arquivo.ignore();
 
-        arquivo.getline(e.local, 200, ';');
-        arquivo.getline(e.professorResponsavel, 200, ';');
+        arquivo.getline(e.local, 100, ';');
+        arquivo.getline(e.professorResponsavel, 100, ';');
 
         arquivo >> e.vagasDisponiveis;
         arquivo.ignore();
 
-        arquivo.getline(e.descricao, 500, ';');
+        arquivo.getline(e.descricao, 200, ';');
 
         arquivo >> e.finalizado;
         arquivo.ignore();
@@ -164,11 +166,12 @@ void editar_evento (vector<Evento>& eventos)
 
     for (auto& ev : eventos)
     {
-        if (ev.id == id)
+        if (ev.id == *id)
         {
             e = &ev;
             break;
         }
+    }
 
     if (e == nullptr)
     {
@@ -176,7 +179,7 @@ void editar_evento (vector<Evento>& eventos)
         return;
     }
 
-    int *opcao = new int -1;
+    int *opcao = new int (-1);
     while (*opcao != 0)
     {
         cout << "\nEscolha qual campo voce deseja alterar: " << endl;
@@ -195,56 +198,56 @@ void editar_evento (vector<Evento>& eventos)
         case 1:
 
             cout << "\nDigite o novo nome do seu evento: ";
-            cin.getline(e->m.nome,sizeof(m.nome));
+            cin.getline(e->nome,sizeof(e->nome));
 
         case 2:
 
             cout << "\nDigite o novo local do seu evento: ";
-            cin.getlinee(e->m.local, sizeof(m.local));
+            cin.getline(e->local, sizeof(e->local));
 
         case 3:
 
             cout << "\nDigite o novo professor responsavel pelo seu evento: ";
-            cin.getline(e->m.professorResponsavel, sizeof(m.professorReponsavel));
+            cin.getline(e->professorResponsavel, sizeof(e->professorResponsavel));
 
         case 4:
 
             cout << "\nQual sera a novo data do seu evento: ";
 
             cout << "\nDia: ";
-            cin >> e->m.data.dia;
+            cin >> e->data.dia;
 
-            cout << "\Mes: ";
-            cin >> e->m.data.mes;
+            cout << "\nMes: ";
+            cin >> e->data.mes;
 
-            cout << "\Ano: ";
-            cin >> e->m.data.ano;
-            cin.ignore;
+            cout << "\nAno: ";
+            cin >> e->data.ano;
+            cin.ignore();
 
         case 5:
 
             cout << "\nQual sera o novo horario do seu evento: ";
 
             cout << "\nHoras: ";
-            cin >> e->m.horario.hora;
+            cin >> e->horario.hora;
 
             cout << "\nMinutos: ";
-            cin >> e->m.horario.minuto;
-            cin.ignore;
+            cin >> e->horario.minuto;
+            cin.ignore();
 
         case 6:
 
             cout << "\nQuantas vagas deseja que hajam agora em seu evento: ";
-            cin >> e->m.vagasDisponiveis;
+            cin >> e->vagasDisponiveis;
 
 
         case 7:
 
             cout << "\nEscreva aqui a sua nova descricao: ";
-            cin.getline(e->descricao, sizeof(descricao))
+            cin.getline(e->descricao, sizeof(e->descricao));
 
         case 0:
-            cout << "Edicao Finalizada!"
+            cout << "Edicao Finalizada!";
             break;
 
         default:
@@ -329,26 +332,6 @@ void listar_eventos(const vector<Evento>& eventos)
     }
 }
 
-void listar_eventos(const vector<Evento>& eventos, )
-{
-    for (const Evento& e : eventos)
-    {
-        if(e.finalizado == false)
-        {
-            cout << "============================================================" << endl;
-            cout << "Nome: " << e.nome << endl;
-            cout << "ID: " << e.id << endl;
-            cout << "Vagas Restantes: " << e.vagasDisponiveis << endl;
-            cout << "Professor Responsavel: " << e.professorResponsavel << endl;
-            cout << "Data: " << e.data.dia << "/" << e.data.mes << "/" << e.data.ano << endl;
-            cout << "Horario: " << e.horario.hora << "/" << e.horario.minuto << endl;
-            cout << "Descricao: " << e.descricao << endl;
-        }
-    }
-    cout << "Digite o valor de ID do evento que deseja se inscrever: ";
-    cin >>
-}
-
 int main()
 {
     setlocale(LC_ALL, "portuguese");
@@ -356,10 +339,8 @@ int main()
     CarregarEventos();
 
 
-    //Verificar se o usuario que entrou e um professor ou aluno
-    if ( )
-    {
-        int escolha = -1;
+
+    int escolha = -1;
         while (escolha != 0)
         {
             cout << "\n--------Gerenciamento de Eventos da Escola--------\n";
@@ -376,14 +357,19 @@ int main()
             switch (escolha)
             {
                 case 1:
+                    adicionar_evento();
                     break;
                 case 2:
+                    editar_evento (eventos);
                     break;
                 case 3:
+                    listar_eventos(eventos);
                     break;
                 case 4:
+
                     break;
-                case 5: {
+                case 5:
+                {
                     int idExc;
                     cout << "Digite o id do evento que você quer excluir: \n";
                     cin >> idExc;
@@ -392,35 +378,8 @@ int main()
                 }
                 default:
                     cout << "Opcao invalida. Tente novamente.\n";
+
             }
         }
+        return 0;
     }
-    else
-    {
-        int escolha2 = -1;
-        while (escolha2 != 0)
-            {
-            cout << "\n--------Area de Eventos da Escola--------\n";
-            cout << "1- Vizualizar Eventos\n";
-            cout << "2- Increver-se em Eventos\n";
-            cout << "Escolha uma opcao: ";
-            cin >> escolha2;
-            cin.ignore;
-
-            switch(escolha2)
-                {
-                    case 1:
-
-                        break;
-                    case 2:
-
-                        break;
-                    default:
-                        cout << "Opcao invalida. Tente novamente.\n";
-                }
-
-
-            }
-    }
-
-}

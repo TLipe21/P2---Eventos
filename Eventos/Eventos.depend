@@ -1,0 +1,9 @@
+# depslib dependency file v1.0
+1771423233 source:c:\users\tatof\documents\ufs\p2---eventos\eventos\main.cpp
+	<iostream>
+	<locale>
+	<fstream>
+	<string>
+	<vector>
+	<cstdio>
+
