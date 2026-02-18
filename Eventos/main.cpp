@@ -283,7 +283,6 @@ void excluir_evento(int id_excluir)
 
     while(getline(arq,linha))
         {
-
         size_t pos = linha.find(';');
         if (pos == string::npos)
         {
@@ -295,7 +294,17 @@ void excluir_evento(int id_excluir)
         if (idArq!=id_excluir)
             temp << linha << endl;
         else
+            {
             achou = true;
+            for(auto &e : eventos)
+                {
+                if(e.id == id_excluir)
+                    {
+                    e.finalizado = true;
+                    break;
+                    }
+                }
+            }
         }
         temp << cont << endl;
 
