@@ -7,3 +7,22 @@
 	<vector>
 	<cstdio>
 
+1771453994 source:c:\users\tatof\documents\ufs\p2---eventos\eventos\moduloaluno.cpp
+	<iostream>
+	<fstream>
+
+1771460040 source:c:\users\tatof\documents\ufs\p2---eventos\eventos\modulocadastro.cpp
+	<iostream>
+	<locale>
+	<fstream>
+	<string>
+	<vector>
+	<cstdio>
+	"eventos.h"
+
+1771461005 c:\users\tatof\documents\ufs\p2---eventos\eventos\eventos.h
+	<iostream>
+	<fstream>
+	<vector>
+	<cstring>
+
